@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import {
-  FaChartBar,
-  FaUsers,
+import { 
+  FaChartBar, 
+  FaUserGraduate,
+  FaBook, 
   FaCalendarAlt,
-  FaBook,
   FaComments,
   FaCog,
   FaChevronRight,
-  FaChevronLeft,
-  FaGraduationCap
+  FaChevronLeft
 } from "react-icons/fa";
 
 export default function Sidebar() {
@@ -17,7 +16,7 @@ export default function Sidebar() {
   const [isMobile, setIsMobile] = useState(false);
   const location = useLocation();
 
-  // Check screen size and handle resize
+  // Check if mobile view on mount and resize
   useEffect(() => {
     const checkIfMobile = () => setIsMobile(window.innerWidth < 1024);
     checkIfMobile();
@@ -25,16 +24,16 @@ export default function Sidebar() {
     return () => window.removeEventListener('resize', checkIfMobile);
   }, []);
 
-  // Auto-close on mobile when navigating
+  // Auto-close sidebar on mobile when route changes
   useEffect(() => {
     if (isMobile) setIsOpen(false);
   }, [location.pathname, isMobile]);
 
   const navItems = [
     { path: "/", icon: <FaChartBar />, label: "Dashboard" },
-    { path: "/mentees", icon: <FaUsers />, label: "My Mentees" },
-    { path: "/sessions", icon: <FaCalendarAlt />, label: "Sessions" },
-    { path: "/resources", icon: <FaBook />, label: "Resources" },
+    { path: "/mentor", icon: <FaUserGraduate />, label: "My Mentor" },
+    { path: "/progress", icon: <FaBook />, label: "My Progress" },
+    { path: "/schedule", icon: <FaCalendarAlt />, label: "Schedule" },
     { path: "/messages", icon: <FaComments />, label: "Messages" },
   ];
 
@@ -62,15 +61,12 @@ export default function Sidebar() {
         {/* Sidebar Header */}
         <div className="flex items-center justify-between p-4 border-b border-dark-400">
           {isOpen ? (
-            <div className="flex items-center space-x-2">
-              <FaGraduationCap className="text-primary-400 text-xl" />
-              <h1 className="text-xl font-bold text-primary-400 whitespace-nowrap">
-                Mentor<span className="text-white">Dash</span>
-              </h1>
-            </div>
+            <h1 className="text-xl font-bold text-primary-400 whitespace-nowrap">
+              Mentee<span className="text-white">Dash</span>
+            </h1>
           ) : (
             <div className="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center">
-              <FaGraduationCap className="text-white text-sm" />
+              <span className="text-white font-bold text-sm">MD</span>
             </div>
           )}
           <button 
